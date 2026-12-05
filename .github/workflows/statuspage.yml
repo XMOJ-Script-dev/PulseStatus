@@ -57,7 +57,6 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run validate-config
-      - run: npm run check-services
       - name: Sync GitHub Issues
         env:
           GITHUB_TOKEN: ${{ steps.automation-token.outputs.token || secrets.GITHUB_TOKEN }}
@@ -65,8 +64,10 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           PULSE_SERVICES: web,api,assets,docs
           PULSE_TRUSTED_MAINTAINERS: ${{ vars.PULSE_TRUSTED_MAINTAINERS }}
-          PULSE_WEBHOOK_URL: ${{ secrets.PULSE_WEBHOOK_URL }}
         run: npm run sync-issues
+      - run: npm run check-services
+        env:
+          PULSE_MONITOR_MODE: manual
       - name: Publish automated incidents
         env:
           GITHUB_TOKEN: ${{ steps.automation-token.outputs.token || secrets.GITHUB_TOKEN }}
@@ -128,23 +129,6 @@ jobs:
       - run: npm run build-data && npm run generate-badges
         env:
           PULSE_MONITOR_MODE: hybrid
-      - name: Commit status summary
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add STATUS.md
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: update status summary [skip ci]"
-            for attempt in 1 2 3; do
-              if git fetch origin main && git rebase origin/main && git push; then
-                break
-              fi
-              if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
-                git rebase --abort
-              fi
-              sleep $((attempt * 2))
-            done
-          fi
       - name: Configure GitHub Pages
         id: pages
         uses: actions/configure-pages@v5.0.0
@@ -156,4 +140,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v3.0.1
         with:
           path: dist
-      - uses: actions/deploy-pages@v4.0.5
+      # Artifact metadata can lag behind a successful upload.
+      - name: Deploy GitHub Pages
+        id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4.0.5
+      - name: Wait before retrying deployment
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 10
+      - name: Retry GitHub Pages deployment
+        id: deploy-retry
+        if: steps.deploy.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4.0.5
+      - name: Wait before final deployment attempt
+        if: steps.deploy-retry.outcome == 'failure'
+        run: sleep 20
+      - name: Final GitHub Pages deployment attempt
+        if: steps.deploy-retry.outcome == 'failure'
+        uses: actions/deploy-pages@v4.0.5

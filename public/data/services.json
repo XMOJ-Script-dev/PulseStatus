@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-11T19:18:41.568Z",
+  "generatedAt": "2026-12-12T10:10:02.347Z",
   "services": [
     {
       "id": "web",
@@ -19,8 +19,8 @@
       "checkIntervalMinutes": 15,
       "monitorMode": "scheduled",
       "status": "operational",
-      "latencyMs": 250,
-      "lastCheckedAt": "2026-12-11T19:18:41.425Z"
+      "latencyMs": 181,
+      "lastCheckedAt": "2026-12-12T10:10:02.152Z"
     },
     {
       "id": "api",
@@ -75,8 +75,8 @@
       "checkIntervalMinutes": 15,
       "monitorMode": "scheduled",
       "status": "operational",
-      "latencyMs": 368,
-      "lastCheckedAt": "2026-12-11T19:18:41.567Z"
+      "latencyMs": 358,
+      "lastCheckedAt": "2026-12-12T10:10:02.347Z"
     }
   ]
 }

@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-17T00:26:20.931Z",
+  "generatedAt": "2026-12-17T06:17:51.206Z",
   "services": {
     "web": {
       "consecutiveFailures": 0,
-      "consecutiveSuccesses": 247,
-      "lastProbeAt": "2026-12-17T00:26:20.012Z",
+      "consecutiveSuccesses": 248,
+      "lastProbeAt": "2026-12-17T06:17:50.395Z",
       "probeDue": false
     },
     "docs": {
       "consecutiveFailures": 0,
-      "consecutiveSuccesses": 247,
-      "lastProbeAt": "2026-12-17T00:26:20.145Z",
+      "consecutiveSuccesses": 248,
+      "lastProbeAt": "2026-12-17T06:17:50.392Z",
       "probeDue": false
     }
   }

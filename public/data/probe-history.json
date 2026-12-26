@@ -1711,6 +1711,12 @@
         "status": "operational",
         "latencyMs": 204,
         "statusCode": 200
+      },
+      {
+        "checkedAt": "2026-12-26T08:30:03.649Z",
+        "status": "operational",
+        "latencyMs": 159,
+        "statusCode": 200
       }
     ],
     "docs": [
@@ -3422,6 +3428,12 @@
         "checkedAt": "2026-12-26T02:03:37.078Z",
         "status": "operational",
         "latencyMs": 247,
+        "statusCode": 200
+      },
+      {
+        "checkedAt": "2026-12-26T08:30:04.051Z",
+        "status": "operational",
+        "latencyMs": 524,
         "statusCode": 200
       }
     ]
